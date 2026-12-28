@@ -1,0 +1,10 @@
+{
+  "name": "st-peters-school-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static public website for St. Peter's Higher Primary School, Kottara, Derebail, Mangalore",
+  "scripts": {
+    "start": "node dev-server.js",
+    "check:i18n": "node scripts/check-translations.js"
+  }
+}

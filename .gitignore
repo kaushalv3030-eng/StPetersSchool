@@ -1,0 +1,14 @@
+backend/.env
+backend/.env.*
+!backend/.env.example
+backend/data/*.sqlite
+backend/data/*.sqlite-*
+backend/backups/
+node_modules/
+*.log
+*.tmp
+*.bak
+*.old
+*.orig
+.DS_Store
+Thumbs.db

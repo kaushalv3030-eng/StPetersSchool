@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 550" width="800" height="550" role="img" aria-labelledby="fallback-title">
+  <title id="fallback-title">School photograph coming soon</title>
+  <rect width="800" height="550" fill="#E5F0FA"/>
+  <rect x="24" y="24" width="752" height="502" rx="18" fill="#F7FBFF" stroke="#A2D2FF" stroke-width="4"/>
+  <circle cx="310" cy="205" r="42" fill="#8FC9FF"/>
+  <path d="M165 375 L305 260 L415 345 L515 245 L645 375 Z" fill="#8FC9FF" stroke="#12235A" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="240" y="415" width="320" height="44" rx="22" fill="#12235A"/>
+  <text x="400" y="443" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#F7FBFF">
+    Photo Coming Soon
+  </text>
+</svg>

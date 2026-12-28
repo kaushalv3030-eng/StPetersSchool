@@ -1,0 +1,299 @@
+(function () {
+  "use strict";
+
+  var DEFAULT_CATEGORY = "All";
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var data = window.SCHOOL_DATA || {};
+    var events = Array.isArray(data.events) ? data.events : [];
+    var configuredCategories = Array.isArray(data.eventCategories)
+      ? data.eventCategories
+      : [DEFAULT_CATEGORY, "Co-Curricular Activities", "Awareness Programs"];
+    var categoryLabels = data.eventCategoryLabels || {};
+    var UI = window.SCHOOL_UI;
+    if (!UI) {
+      return;
+    }
+
+    var filterBar = document.getElementById("events-filter-bar");
+    var grid = document.getElementById("events-grid");
+    var statusEl = document.getElementById("events-status");
+
+    var modal = document.getElementById("event-lightbox");
+    var modalTitle = document.getElementById("lightbox-title");
+    var modalImg = document.getElementById("lightbox-image");
+    var modalCaption = document.getElementById("lightbox-caption");
+    var modalCounter = document.getElementById("lightbox-counter");
+    var closeBtn = document.getElementById("lightbox-close");
+    var prevBtn = document.getElementById("lightbox-prev");
+    var nextBtn = document.getElementById("lightbox-next");
+
+    var activeCategory = DEFAULT_CATEGORY;
+    var activeEvent = null;
+    var activePhotoIndex = 0;
+    var lastTrigger = null;
+
+    function getCategoryLabel(category) {
+      var lang = typeof UI.getLanguage === "function" ? UI.getLanguage() : "en";
+      var labelEntry = categoryLabels[category];
+      if (labelEntry && labelEntry[lang]) {
+        return labelEntry[lang];
+      }
+      if (lang === "kn") {
+        for (var i = 0; i < events.length; i += 1) {
+          if (events[i].category === category && events[i].categoryKn) {
+            return events[i].categoryKn;
+          }
+        }
+      }
+      return category;
+    }
+
+    function buildCategoryList() {
+      var categories = [];
+
+      function addCategory(name) {
+        if (typeof name !== "string") {
+          return;
+        }
+        var trimmed = name.trim();
+        if (trimmed && categories.indexOf(trimmed) === -1) {
+          categories.push(trimmed);
+        }
+      }
+
+      addCategory(DEFAULT_CATEGORY);
+      configuredCategories.forEach(addCategory);
+      events.forEach(function (ev) {
+        addCategory(ev.category);
+      });
+      return categories;
+    }
+
+    function getFilteredEvents() {
+      if (activeCategory === DEFAULT_CATEGORY) {
+        return events;
+      }
+      return events.filter(function (ev) {
+        return ev.category === activeCategory;
+      });
+    }
+
+    function syncFilterButtons() {
+      if (!filterBar) {
+        return;
+      }
+      var children = filterBar.children;
+      for (var i = 0; i < children.length; i += 1) {
+        var btn = children[i];
+        var isActive = btn.getAttribute("data-category") === activeCategory;
+        btn.setAttribute("aria-pressed", String(isActive));
+      }
+    }
+
+    function updateLightboxPhoto() {
+      if (!activeEvent || !Array.isArray(activeEvent.photos) || activeEvent.photos.length === 0) {
+        return;
+      }
+      var lang = typeof UI.getLanguage === "function" ? UI.getLanguage() : "en";
+      var photos = activeEvent.photos;
+      var photo = photos[activePhotoIndex];
+      var localizedTitle = UI.pick(activeEvent, "title", "titleKn");
+      modalTitle.textContent = localizedTitle;
+      modalImg.setAttribute("data-fallback-applied", "0");
+      modalImg.setAttribute("src", UI.isSafeAssetPath(photo.src) ? photo.src : UI.FALLBACK_IMAGE);
+      modalImg.setAttribute("alt", UI.pick(photo, "alt", "altKn") || localizedTitle);
+      modalCaption.textContent = UI.pick(photo, "caption", "captionKn");
+      modalCounter.textContent = lang === "kn"
+        ? "ಫೋಟೋ " + (activePhotoIndex + 1) + " / " + photos.length
+        : "Photo " + (activePhotoIndex + 1) + " of " + photos.length;
+
+      var hasMultiple = photos.length > 1;
+      prevBtn.disabled = !hasMultiple;
+      nextBtn.disabled = !hasMultiple;
+    }
+
+    function openLightbox(ev, triggerEl) {
+      activeEvent = ev;
+      activePhotoIndex = 0;
+      lastTrigger = triggerEl || null;
+      updateLightboxPhoto();
+      modal.hidden = false;
+      document.body.classList.add("modal-open");
+      closeBtn.focus();
+    }
+
+    function closeLightbox() {
+      modal.hidden = true;
+      document.body.classList.remove("modal-open");
+      activeEvent = null;
+      if (lastTrigger && typeof lastTrigger.focus === "function") {
+        lastTrigger.focus();
+      }
+    }
+
+    function selectCategory(category) {
+      if (category === activeCategory) {
+        return;
+      }
+      activeCategory = category;
+      syncFilterButtons();
+      renderGrid();
+    }
+
+    function renderFilters() {
+      if (!filterBar) {
+        return;
+      }
+      UI.clearNode(filterBar);
+
+      buildCategoryList().forEach(function (category) {
+        var btn = UI.el("button", "filter-chip", getCategoryLabel(category));
+        btn.setAttribute("type", "button");
+        btn.setAttribute("data-category", category);
+        btn.setAttribute("aria-pressed", String(category === activeCategory));
+        btn.addEventListener("click", function () {
+          selectCategory(category);
+        });
+        filterBar.appendChild(btn);
+      });
+    }
+
+    function renderEmptyState() {
+      var lang = typeof UI.getLanguage === "function" ? UI.getLanguage() : "en";
+      var emptyBox = UI.el("div", "events-empty");
+      emptyBox.appendChild(UI.el(
+        "p",
+        "events-empty-title",
+        lang === "kn" ? "ಈ ವಿಭಾಗದಲ್ಲಿ ಯಾವುದೇ ಕಾರ್ಯಕ್ರಮಗಳು ಕಂಡುಬಂದಿಲ್ಲ." : "No events found in this category."
+      ));
+      var catLabel = getCategoryLabel(activeCategory);
+      var hint = lang === "kn"
+        ? (activeCategory === DEFAULT_CATEGORY
+          ? "ಶಾಲಾ ಕಾರ್ಯಕ್ರಮಗಳು ಮತ್ತು ಭಾವಚಿತ್ರಗಳಿಗಾಗಿ ದಯವಿಟ್ಟು ಶೀಘ್ರದಲ್ಲೇ ಮತ್ತೆ ಭೇಟಿ ನೀಡಿ."
+          : "ಪ್ರಸ್ತುತ \"" + catLabel + "\" ವಿಭಾಗದಲ್ಲಿ ಯಾವುದೇ ಕಾರ್ಯಕ್ರಮಗಳಿಲ್ಲ. ದಯವಿಟ್ಟು ಬೇರೆ ವಿಭಾಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ.")
+        : (activeCategory === DEFAULT_CATEGORY
+          ? "Please check back soon for upcoming school events and photographs."
+          : "There are currently no events listed under \"" + catLabel + "\". Try selecting another category.");
+      emptyBox.appendChild(UI.el("p", "events-empty-text", hint));
+      grid.appendChild(emptyBox);
+    }
+
+    function renderGrid() {
+      if (!grid) {
+        return;
+      }
+      UI.clearNode(grid);
+
+      var lang = typeof UI.getLanguage === "function" ? UI.getLanguage() : "en";
+      var visibleEvents = getFilteredEvents();
+
+      if (statusEl) {
+        if (lang === "kn") {
+          statusEl.textContent = visibleEvents.length + " ಕಾರ್ಯಕ್ರಮಗಳು ಪ್ರದರ್ಶನಗೊಳ್ಳುತ್ತಿವೆ.";
+        } else {
+          var countLabel = visibleEvents.length + (visibleEvents.length === 1 ? " event" : " events");
+          statusEl.textContent = activeCategory === DEFAULT_CATEGORY
+            ? "Showing " + countLabel + "."
+            : "Showing " + countLabel + " in " + activeCategory + ".";
+        }
+      }
+
+      if (visibleEvents.length === 0) {
+        renderEmptyState();
+        return;
+      }
+
+      var openPhotosText = UI.t("events.openPhotos", "Open Photos");
+
+      visibleEvents.forEach(function (ev, idx) {
+        var card = UI.el("article", "event-card reveal-item reveal-delay-" + (idx % 3));
+        var media = UI.el("div", "event-media");
+        var img = UI.el("img");
+        img.setAttribute("loading", "lazy");
+        img.setAttribute("decoding", "async");
+        img.setAttribute("width", "800");
+        img.setAttribute("height", "550");
+        img.setAttribute("src", UI.isSafeAssetPath(ev.coverImage) ? ev.coverImage : UI.FALLBACK_IMAGE);
+        var localizedTitle = UI.pick(ev, "title", "titleKn");
+        img.setAttribute("alt", UI.pick(ev, "coverAlt", "coverAltKn") || localizedTitle);
+        UI.attachImageFallback(img);
+        media.appendChild(img);
+
+        var body = UI.el("div", "event-body");
+        body.appendChild(UI.el("span", "event-date", UI.pick(ev, "dateDisplay", "dateDisplayKn") || getCategoryLabel(ev.category)));
+        body.appendChild(UI.el("h2", "event-title", localizedTitle));
+        body.appendChild(UI.el("p", "event-desc", UI.pick(ev, "description", "descriptionKn")));
+
+        var openBtn = UI.createOrbButton({
+          text: openPhotosText,
+          icon: "gallery",
+          variant: "blue"
+        });
+        openBtn.addEventListener("click", function () {
+          openLightbox(ev, openBtn);
+        });
+        body.appendChild(openBtn);
+
+        card.appendChild(media);
+        card.appendChild(body);
+        grid.appendChild(card);
+      });
+
+      if (typeof UI.observeReveals === "function") {
+        UI.observeReveals(grid);
+      }
+    }
+
+    function renderAll() {
+      renderFilters();
+      renderGrid();
+      if (modal && !modal.hidden && activeEvent) {
+        updateLightboxPhoto();
+      }
+    }
+
+    if (modalImg) {
+      UI.attachImageFallback(modalImg);
+    }
+    if (closeBtn) {
+      closeBtn.addEventListener("click", closeLightbox);
+    }
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () {
+        if (!activeEvent || !activeEvent.photos.length) return;
+        activePhotoIndex = (activePhotoIndex - 1 + activeEvent.photos.length) % activeEvent.photos.length;
+        updateLightboxPhoto();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        if (!activeEvent || !activeEvent.photos.length) return;
+        activePhotoIndex = (activePhotoIndex + 1) % activeEvent.photos.length;
+        updateLightboxPhoto();
+      });
+    }
+    if (modal) {
+      modal.addEventListener("click", function (event) {
+        if (event.target === modal) {
+          closeLightbox();
+        }
+      });
+    }
+    document.addEventListener("keydown", function (event) {
+      if (!modal || modal.hidden) return;
+      if (event.key === "Escape") {
+        closeLightbox();
+      } else if (event.key === "ArrowLeft") {
+        prevBtn.click();
+      } else if (event.key === "ArrowRight") {
+        nextBtn.click();
+      }
+    });
+
+    if (typeof UI.onLanguageChange === "function") {
+      UI.onLanguageChange(renderAll);
+    }
+    renderAll();
+  });
+})();

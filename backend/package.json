@@ -1,0 +1,10 @@
+{
+  "name": "govt-school-staff-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Decoupled Staff Portal REST API for St. Peter's Higher Primary School",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/api.test.js"
+  }
+}
