@@ -2219,6 +2219,21 @@ html[lang="kn"] #intro-body p {
   overflow: hidden;
 }
 
+.event-media-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.event-media-btn:focus-visible {
+  outline: 3px solid var(--brand-accent);
+  outline-offset: -3px;
+}
+
 .event-media img {
   width: 100%;
   height: auto;
@@ -2274,6 +2289,10 @@ html[lang="kn"] #intro-body p {
   font-size: 0.95rem;
   color: var(--text-muted);
   flex: 1;
+}
+
+.event-desc:last-child {
+  margin-bottom: 0;
 }
 
 /* ==========================================================================

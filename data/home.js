@@ -60,7 +60,6 @@ window.SCHOOL_DATA.home = {
     designation: "Headmistress",
     photo: "assets/images/faculty/faculty-1.jpg",
     photoAlt: "Portrait of Patricia Lobo, Headmistress of St. Peter's Higher Primary School",
-    quote: "[Placeholder: Add a short welcoming quote from the Headmistress to parents and students.]",
     message:
       "[Placeholder: Add the Headmistress's welcome message here (2–3 short paragraphs covering the school's focus on foundational literacy, numeracy, discipline, and parent-teacher partnership).]"
   },

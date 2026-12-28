@@ -204,36 +204,36 @@
         return;
       }
 
-      var openPhotosText = UI.t("events.openPhotos", "Open Photos");
-
       visibleEvents.forEach(function (ev, idx) {
         var card = UI.el("article", "event-card reveal-item reveal-delay-" + (idx % 3));
+        var localizedTitle = UI.pick(ev, "title", "titleKn");
         var media = UI.el("div", "event-media");
+        var mediaBtn = UI.el("button", "event-media-btn");
+        mediaBtn.setAttribute("type", "button");
+        mediaBtn.setAttribute(
+          "aria-label",
+          UI.t("events.openPhotos", "Open Photos") + ": " + localizedTitle
+        );
+
         var img = UI.el("img");
         img.setAttribute("loading", "lazy");
         img.setAttribute("decoding", "async");
         img.setAttribute("width", "800");
         img.setAttribute("height", "550");
         img.setAttribute("src", UI.isSafeAssetPath(ev.coverImage) ? ev.coverImage : UI.FALLBACK_IMAGE);
-        var localizedTitle = UI.pick(ev, "title", "titleKn");
         img.setAttribute("alt", UI.pick(ev, "coverAlt", "coverAltKn") || localizedTitle);
         UI.attachImageFallback(img);
-        media.appendChild(img);
+
+        mediaBtn.appendChild(img);
+        mediaBtn.addEventListener("click", function () {
+          openLightbox(ev, mediaBtn);
+        });
+        media.appendChild(mediaBtn);
 
         var body = UI.el("div", "event-body");
         body.appendChild(UI.el("span", "event-date", UI.pick(ev, "dateDisplay", "dateDisplayKn") || getCategoryLabel(ev.category)));
         body.appendChild(UI.el("h2", "event-title", localizedTitle));
         body.appendChild(UI.el("p", "event-desc", UI.pick(ev, "description", "descriptionKn")));
-
-        var openBtn = UI.createOrbButton({
-          text: openPhotosText,
-          icon: "gallery",
-          variant: "blue"
-        });
-        openBtn.addEventListener("click", function () {
-          openLightbox(ev, openBtn);
-        });
-        body.appendChild(openBtn);
 
         card.appendChild(media);
         card.appendChild(body);
