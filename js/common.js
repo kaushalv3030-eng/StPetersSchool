@@ -547,7 +547,7 @@
     if (typeof document.querySelectorAll !== "function") {
       return;
     }
-    var targets = document.querySelectorAll("[data-i18n], #hero-title, #hero-subtitle, #intro-body, #principal-quote, #principal-message, #home-video-section, #events-grid, #history-timeline, #history-record-note, #history-founders-grid, #history-facts-grid, #history-infra-grid, #history-enrollment-grid, #results-kpi-grid, #results-yearly-grid, #results-merit-grid, #results-accordions, #results-holistic-grid");
+    var targets = document.querySelectorAll("[data-i18n], #hero-title, #hero-subtitle, #intro-body, #principal-message, #home-video-section, #events-grid, #history-timeline, #history-record-note, #history-founders-grid, #history-facts-grid, #history-infra-grid, #history-enrollment-grid, #results-kpi-grid, #results-yearly-grid, #results-merit-grid, #results-accordions, #results-holistic-grid");
     targets.forEach(function (node) {
       if (!node || !node.classList) return;
       node.classList.remove("i18n-swap");

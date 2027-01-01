@@ -61,28 +61,30 @@ window.SCHOOL_DATA.home = {
     photo: "assets/images/faculty/faculty-1.jpg",
     photoAlt: "Portrait of Patricia Lobo, Headmistress of St. Peter's Higher Primary School",
     message:
-      "[Placeholder: Add the Headmistress's welcome message here (2–3 short paragraphs covering the school's focus on foundational literacy, numeracy, discipline, and parent-teacher partnership).]"
+      "Warm greetings to parents, students, and well-wishers. At St. Peter's Higher Primary School, we are dedicated to building strong foundations in reading, numeracy, Kannada fluency, and everyday discipline within a caring environment. Together with our teachers and families, we guide every child from Classes 1 to 7 to grow with confidence, respect, and curiosity.",
+    messageKn:
+      "ಪೋಷಕರು, ವಿದ್ಯಾರ್ಥಿಗಳು ಮತ್ತು ಹಿತೈಷಿಗಳಿಗೆ ಹೃತ್ಪೂರ್ವಕ ಶುಭಾಶಯಗಳು. ಸೇಂಟ್ ಪೀಟರ್ಸ್ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆಯಲ್ಲಿ, ಪ್ರೀತಿ ಮತ್ತು ಕಾಳಜಿಯ ವಾತಾವರಣದಲ್ಲಿ ಓದು, ಗಣಿತ, ಕನ್ನಡ ಭಾಷಾ ಕೌಶಲ್ಯ ಮತ್ತು ದೈನಂದಿನ ಶಿಸ್ತಿನಲ್ಲಿ ದೃಢವಾದ ಬುನಾದಿಯನ್ನು ನಿರ್ಮಿಸಲು ನಾವು ಬದ್ಧರಾಗಿದ್ದೇವೆ. ನಮ್ಮ ಶಿಕ್ಷಕರು ಮತ್ತು ಕುಟುಂಬಗಳ ಸಹಕಾರದೊಂದಿಗೆ 1 ರಿಂದ 7ನೇ ತರಗತಿಯ ಪ್ರತಿಯೊಂದು ಮಗುವೂ ಆತ್ಮವಿಶ್ವಾಸ, ಗೌರವ ಮತ್ತು ಕುತೂಹಲದೊಂದಿಗೆ ಬೆಳೆಯಲು ನಾವು ಮಾರ್ಗದರ್ಶನ ನೀಡುತ್ತೇವೆ."
   },
   highlights: [
     {
       label: "Location",
-      value: "Kottara, Derebail",
-      note: "Accessible neighbourhood campus in Mangalore - 575006"
+      value: "St. Peter's Higher Primary School, Kottara, Derebail, Mangalore - 575006",
+      note: "A peaceful, safe, and student friendly campus in the heart of Mangalore."
     },
     {
       label: "Classes Offered",
-      value: "[Placeholder: Classes I – VII]",
-      note: "[Placeholder: Update exact grade range and medium of instruction]"
+      value: "Classes 1 – 7",
+      note: "Structured learning with a focus on foundational literacy, numeracy, and moral values."
     },
     {
-      label: "Holistic Activities",
+      label: "Co-Curricular Activities",
       value: "Sports & Cultural Events",
       note: "Annual celebrations, value education, and co-curricular learning"
     },
     {
-      label: "Parent Partnership",
-      value: "Open Communication",
-      note: "Direct contact with the school office and faculty"
+      label: "Admissions",
+      value: "Open for New Students",
+      note: "Admissions are open, Contact the school office for details."
     }
   ],
   featuredVideo: {

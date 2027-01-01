@@ -2,10 +2,74 @@
   "use strict";
 
   var DEFAULT_CATEGORY = "All";
+  var MONTH_INDEX = {
+    january: 1, jan: 1,
+    february: 2, feb: 2,
+    march: 3, mar: 3,
+    april: 4, apr: 4,
+    may: 5,
+    june: 6, jun: 6,
+    july: 7, jul: 7,
+    august: 8, aug: 8,
+    september: 9, sep: 9, sept: 9,
+    october: 10, oct: 10,
+    november: 11, nov: 11,
+    december: 12, dec: 12
+  };
+
+  function getEventSortParts(ev) {
+    var year = typeof ev.year === "number" ? ev.year : parseInt(ev.year, 10);
+    var month = typeof ev.month === "number" ? ev.month : parseInt(ev.month, 10);
+
+    if (typeof ev.sortDate === "string") {
+      var isoMatch = ev.sortDate.match(/^(\d{4})-(\d{1,2})/);
+      if (isoMatch) {
+        if (isNaN(year)) year = parseInt(isoMatch[1], 10);
+        if (isNaN(month)) month = parseInt(isoMatch[2], 10);
+      }
+    }
+
+    if ((isNaN(year) || isNaN(month)) && typeof ev.dateDisplay === "string") {
+      var tokens = ev.dateDisplay.trim().toLowerCase().split(/\s+/);
+      for (var i = 0; i < tokens.length; i += 1) {
+        if (isNaN(month) && Object.prototype.hasOwnProperty.call(MONTH_INDEX, tokens[i])) {
+          month = MONTH_INDEX[tokens[i]];
+        }
+        if (isNaN(year) && /^\d{4}$/.test(tokens[i])) {
+          year = parseInt(tokens[i], 10);
+        }
+      }
+    }
+
+    return {
+      year: isNaN(year) ? 9999 : year,
+      month: !isNaN(month) && month >= 1 && month <= 12 ? month : 99
+    };
+  }
+
+  function sortEventsChronologically(list) {
+    return list
+      .map(function (ev, idx) {
+        return { ev: ev, idx: idx, key: getEventSortParts(ev) };
+      })
+      .sort(function (a, b) {
+        if (a.key.year !== b.key.year) {
+          return a.key.year - b.key.year;
+        }
+        if (a.key.month !== b.key.month) {
+          return a.key.month - b.key.month;
+        }
+        return a.idx - b.idx;
+      })
+      .map(function (entry) {
+        return entry.ev;
+      });
+  }
 
   document.addEventListener("DOMContentLoaded", function () {
     var data = window.SCHOOL_DATA || {};
-    var events = Array.isArray(data.events) ? data.events : [];
+    var rawEvents = Array.isArray(data.events) ? data.events : [];
+    var events = sortEventsChronologically(rawEvents);
     var configuredCategories = Array.isArray(data.eventCategories)
       ? data.eventCategories
       : [DEFAULT_CATEGORY, "Co-Curricular Activities", "Awareness Programs"];
@@ -72,11 +136,11 @@
 
     function getFilteredEvents() {
       if (activeCategory === DEFAULT_CATEGORY) {
-        return events;
+        return sortEventsChronologically(events);
       }
-      return events.filter(function (ev) {
+      return sortEventsChronologically(events.filter(function (ev) {
         return ev.category === activeCategory;
-      });
+      }));
     }
 
     function syncFilterButtons() {

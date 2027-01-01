@@ -1100,25 +1100,34 @@ html[lang="kn"] #intro-body p {
   margin-inline: auto;
 }
 
-.principal-quote {
-  margin: 0.75rem 0;
-  padding: 0.75rem 1rem;
-  background-color: var(--columbia-blue);
-  border-left: 4px solid var(--maya-blue);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  font-family: var(--font-sans);
-  font-style: italic;
-  color: var(--navy);
+.principal-message,
+#principal-message {
+  font-size: clamp(1.18rem, 1.5vw, 1.38rem);
+  line-height: 1.7;
+  color: var(--ink-primary);
+  margin: 0 0 1.25rem;
+}
+
+html[lang="kn"] .principal-message,
+html[lang="kn"] #principal-message {
+  font-size: clamp(1.12rem, 1.35vw, 1.28rem);
+  line-height: 1.82;
 }
 
 .principal-meta {
   font-weight: 700;
-  margin-top: 0.75rem;
+  font-size: clamp(1.08rem, 1.25vw, 1.2rem);
+  color: var(--ink-primary);
+  margin-top: 0.5rem;
+  margin-bottom: 2px;
 }
 
 .principal-role {
-  font-size: 0.9rem;
+  font-size: clamp(0.96rem, 1.05vw, 1.04rem);
   color: var(--text-muted);
+  margin-top: 0;
+  margin-bottom: 0;
+  line-height: 1.25;
 }
 
 /* Highlights */

@@ -325,7 +325,6 @@
       var pm = home.principalMessage;
       var pmHeading = document.getElementById("principal-heading");
       var pmPhoto = document.getElementById("principal-photo");
-      var pmQuote = document.getElementById("principal-quote");
       var pmMessage = document.getElementById("principal-message");
       var pmName = document.getElementById("principal-name");
       var pmRole = document.getElementById("principal-role");
@@ -335,8 +334,7 @@
         pmPhoto.setAttribute("alt", UI.t("principal.photoAlt", pm.photoAlt || pm.name));
         UI.attachImageFallback(pmPhoto);
       }
-      if (pmQuote) pmQuote.textContent = UI.t("principal.quote", pm.quote);
-      if (pmMessage) pmMessage.textContent = UI.t("principal.message", pm.message);
+      if (pmMessage) pmMessage.textContent = UI.t("principal.message", UI.pick(pm, "message", "messageKn"));
       if (pmName) pmName.textContent = UI.t("principal.name", pm.name);
       if (pmRole) pmRole.textContent = UI.t("principal.designation", pm.designation);
 
